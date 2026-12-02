@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Hygienic Dining Hall and Mess">
+  <defs>
+    <linearGradient id="dWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffaf2"/>
+      <stop offset="100%" stop-color="#f0e4d2"/>
+    </linearGradient>
+    <linearGradient id="dFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e7ded1"/>
+      <stop offset="100%" stop-color="#cfc1ae"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="515" fill="url(#dWall)"/>
+  <rect x="0" y="515" width="1200" height="285" fill="url(#dFloor)"/>
+
+  <!-- Warm Pendant Lamps -->
+  <g>
+    <line x1="300" y1="0" x2="300" y2="115" stroke="#2c3e50" stroke-width="4"/>
+    <path d="M250,150 Q300,95 350,150 Z" fill="#d97724"/>
+    <circle cx="300" cy="155" r="14" fill="#ffeaa7"/>
+    <line x1="600" y1="0" x2="600" y2="115" stroke="#2c3e50" stroke-width="4"/>
+    <path d="M550,150 Q600,95 650,150 Z" fill="#d97724"/>
+    <circle cx="600" cy="155" r="14" fill="#ffeaa7"/>
+    <line x1="900" y1="0" x2="900" y2="115" stroke="#2c3e50" stroke-width="4"/>
+    <path d="M850,150 Q900,95 950,150 Z" fill="#d97724"/>
+    <circle cx="900" cy="155" r="14" fill="#ffeaa7"/>
+  </g>
+
+  <!-- Hygienic Stainless Steel Buffet Counter -->
+  <rect x="130" y="295" width="940" height="125" rx="6" fill="#ced4da" stroke="#adb5bd" stroke-width="3"/>
+  <rect x="130" y="280" width="940" height="22" rx="4" fill="#e9ecef"/>
+  <!-- Food Warmers / Chafing Dishes -->
+  <rect x="200" y="242" width="130" height="42" rx="10" fill="#adb5bd" stroke="#6c757d" stroke-width="2"/>
+  <rect x="380" y="242" width="130" height="42" rx="10" fill="#adb5bd" stroke="#6c757d" stroke-width="2"/>
+  <rect x="560" y="242" width="130" height="42" rx="10" fill="#adb5bd" stroke="#6c757d" stroke-width="2"/>
+  <rect x="740" y="242" width="130" height="42" rx="10" fill="#adb5bd" stroke="#6c757d" stroke-width="2"/>
+  <!-- RO Water Dispenser -->
+  <rect x="955" y="210" width="75" height="150" rx="6" fill="#f8f9fa" stroke="#adb5bd" stroke-width="3"/>
+  <rect x="968" y="150" width="50" height="62" rx="8" fill="#74c0fc" opacity="0.8"/>
+
+  <!-- Foreground Dining Tables -->
+  <!-- Table 1 -->
+  <rect x="120" y="510" width="380" height="24" rx="6" fill="#8b5a34"/>
+  <rect x="160" y="534" width="22" height="165" fill="#495057"/>
+  <rect x="438" y="534" width="22" height="165" fill="#495057"/>
+  <!-- Plates & Glasses -->
+  <ellipse cx="220" cy="508" rx="34" ry="8" fill="#dee2e6"/>
+  <ellipse cx="380" cy="508" rx="34" ry="8" fill="#dee2e6"/>
+  <!-- Stools/Chairs -->
+  <rect x="165" y="585" width="75" height="16" rx="4" fill="#2b3d52"/>
+  <rect x="360" y="585" width="75" height="16" rx="4" fill="#2b3d52"/>
+
+  <!-- Table 2 -->
+  <rect x="700" y="510" width="380" height="24" rx="6" fill="#8b5a34"/>
+  <rect x="740" y="534" width="22" height="165" fill="#495057"/>
+  <rect x="1018" y="534" width="22" height="165" fill="#495057"/>
+  <ellipse cx="800" cy="508" rx="34" ry="8" fill="#dee2e6"/>
+  <ellipse cx="960" cy="508" rx="34" ry="8" fill="#dee2e6"/>
+  <rect x="745" y="585" width="75" height="16" rx="4" fill="#2b3d52"/>
+  <rect x="940" y="585" width="75" height="16" rx="4" fill="#2b3d52"/>
+
+  <!-- Label Pill -->
+  <rect x="44" y="40" width="315" height="42" rx="21" fill="#b45309" opacity="0.9"/>
+  <text x="201" y="67" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">Hygienic Mess · 3-Time Homely Meals</text>
+</svg>

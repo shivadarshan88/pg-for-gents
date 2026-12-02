@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Three Sharing Value PG Room">
+  <defs>
+    <linearGradient id="wall3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fdfbf7"/>
+      <stop offset="100%" stop-color="#ebe4d8"/>
+    </linearGradient>
+    <linearGradient id="floor3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dfd6c7"/>
+      <stop offset="100%" stop-color="#c4b59f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="525" fill="url(#wall3)"/>
+  <rect x="0" y="525" width="1200" height="275" fill="url(#floor3)"/>
+  <line x1="0" y1="525" x2="1200" y2="525" stroke="#bfb099" stroke-width="4"/>
+
+  <!-- Two Airy Windows -->
+  <rect x="260" y="100" width="220" height="190" rx="5" fill="#2d3e4f"/>
+  <rect x="272" y="112" width="196" height="166" fill="#cde8f6"/>
+  <rect x="720" y="100" width="220" height="190" rx="5" fill="#2d3e4f"/>
+  <rect x="732" y="112" width="196" height="166" fill="#cde8f6"/>
+
+  <!-- Three Individual Lockable Wardrobes on Back Wall -->
+  <rect x="520" y="125" width="160" height="295" rx="5" fill="#7d4f2d"/>
+  <line x1="573" y1="135" x2="573" y2="412" stroke="#5b371d" stroke-width="3"/>
+  <line x1="627" y1="135" x2="627" y2="412" stroke="#5b371d" stroke-width="3"/>
+
+  <!-- Bed 1 (Left) -->
+  <rect x="85" y="350" width="245" height="110" rx="7" fill="#6f4729"/>
+  <rect x="78" y="425" width="260" height="135" rx="9" fill="#ffffff"/>
+  <rect x="78" y="480" width="260" height="90" rx="9" fill="#c06c38"/>
+  <rect x="82" y="565" width="252" height="38" rx="4" fill="#8b5a34"/>
+  <rect x="135" y="405" width="145" height="36" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Bed 2 (Center) -->
+  <rect x="475" y="350" width="250" height="110" rx="7" fill="#6f4729"/>
+  <rect x="468" y="425" width="264" height="135" rx="9" fill="#ffffff"/>
+  <rect x="468" y="480" width="264" height="90" rx="9" fill="#c06c38"/>
+  <rect x="472" y="565" width="256" height="38" rx="4" fill="#8b5a34"/>
+  <rect x="528" y="405" width="145" height="36" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Bed 3 (Right) -->
+  <rect x="870" y="350" width="245" height="110" rx="7" fill="#6f4729"/>
+  <rect x="862" y="425" width="260" height="135" rx="9" fill="#ffffff"/>
+  <rect x="862" y="480" width="260" height="90" rx="9" fill="#c06c38"/>
+  <rect x="866" y="565" width="252" height="38" rx="4" fill="#8b5a34"/>
+  <rect x="920" y="405" width="145" height="36" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Label Pill -->
+  <rect x="44" y="40" width="295" height="42" rx="21" fill="#9c4f21" opacity="0.9"/>
+  <text x="191" y="67" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">3-Sharing Room · Spacious &amp; Budget-Friendly</text>
+</svg>

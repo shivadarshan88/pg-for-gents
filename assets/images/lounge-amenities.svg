@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Wi-Fi Study Lounge and Amenities">
+  <defs>
+    <linearGradient id="lWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f2f5f8"/>
+      <stop offset="100%" stop-color="#dde4ec"/>
+    </linearGradient>
+    <linearGradient id="lFloor" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8cbb8"/>
+      <stop offset="100%" stop-color="#baa991"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="530" fill="url(#lWall)"/>
+  <rect x="0" y="530" width="1200" height="270" fill="url(#lFloor)"/>
+
+  <!-- Co-working Wall Shelf & Wi-Fi Router -->
+  <rect x="130" y="175" width="460" height="16" rx="3" fill="#8b5a34"/>
+  <rect x="165" y="135" width="55" height="40" rx="4" fill="#1d3557"/>
+  <line x1="178" y1="135" x2="173" y2="108" stroke="#1d3557" stroke-width="4"/>
+  <line x1="208" y1="135" x2="213" y2="108" stroke="#1d3557" stroke-width="4"/>
+  <circle cx="192" cy="155" r="4" fill="#38d9a9"/>
+  <!-- Books & Plant on Shelf -->
+  <rect x="330" y="120" width="18" height="55" fill="#e09f3e"/>
+  <rect x="350" y="126" width="16" height="49" fill="#2a5c47"/>
+  <rect x="368" y="116" width="20" height="59" fill="#3b82f6"/>
+  <circle cx="515" cy="145" r="26" fill="#2e7d32"/>
+  <rect x="498" y="154" width="34" height="21" rx="3" fill="#b56e3b"/>
+
+  <!-- Long Co-working Study Table -->
+  <rect x="100" y="425" width="560" height="22" rx="4" fill="#8b5a34"/>
+  <rect x="125" y="447" width="20" height="160" fill="#2b3d52"/>
+  <rect x="615" y="447" width="20" height="160" fill="#2b3d52"/>
+  <!-- 2 Laptops -->
+  <polygon points="180,425 275,425 288,365 193,365" fill="#212529"/>
+  <polygon points="188,420 268,420 278,371 198,371" fill="#74c0fc"/>
+  <polygon points="435,425 530,425 543,365 448,365" fill="#212529"/>
+  <polygon points="443,420 523,420 533,371 453,371" fill="#69db7c"/>
+
+  <!-- Laundry / Washing Machine Nook (Right Side) -->
+  <rect x="760" y="120" width="345" height="420" rx="8" fill="#ced4da" opacity="0.45"/>
+  <rect x="785" y="345" width="140" height="190" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="3"/>
+  <circle cx="855" cy="445" r="44" fill="#dee2e6" stroke="#495057" stroke-width="5"/>
+  <circle cx="855" cy="445" r="30" fill="#74c0fc" opacity="0.5"/>
+  <rect x="945" y="345" width="140" height="190" rx="10" fill="#ffffff" stroke="#adb5bd" stroke-width="3"/>
+  <circle cx="1015" cy="445" r="44" fill="#dee2e6" stroke="#495057" stroke-width="5"/>
+  <circle cx="1015" cy="445" r="30" fill="#74c0fc" opacity="0.5"/>
+
+  <!-- Comfortable Study Chairs -->
+  <rect x="190" y="485" width="90" height="18" rx="6" fill="#1d3557"/>
+  <rect x="230" y="503" width="12" height="90" fill="#343a40"/>
+  <rect x="445" y="485" width="90" height="18" rx="6" fill="#1d3557"/>
+  <rect x="485" y="503" width="12" height="90" fill="#343a40"/>
+
+  <!-- Label Pill -->
+  <rect x="44" y="40" width="340" height="42" rx="21" fill="#1d3557" opacity="0.9"/>
+  <text x="214" y="67" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">100 Mbps Fiber Wi-Fi · Laundry &amp; Study Area</text>
+</svg>

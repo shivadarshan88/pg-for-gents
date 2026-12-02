@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal | PG for Gents · Bagalur Cross</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+
+  <!-- Login Gate -->
+  <section class="login-shell" id="login-view">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">BC</div>
+        <div>
+          <strong style="display:block;font-size:1.08rem;color:var(--navy);">PG for Gents · Admin Portal</strong>
+          <span style="font-size:0.82rem;color:var(--text-muted);">Bagalur Cross, Bengaluru 560064</span>
+        </div>
+      </div>
+
+      <h2 style="margin:0 0 6px;color:var(--navy);font-size:1.3rem;">Owner / Warden Sign In</h2>
+      <p style="margin:0 0 18px;font-size:0.88rem;color:var(--text-muted);">
+        Manage room availability, residents, rent status, visit inquiries, gallery photos, and food menu.
+      </p>
+
+      <form id="login-form" style="display:grid;gap:14px;">
+        <div class="form-group">
+          <label for="login-user">Username</label>
+          <input id="login-user" type="text" class="form-control" required autocomplete="username" placeholder="admin" />
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Password / PIN</label>
+          <input id="login-pass" type="password" class="form-control" required autocomplete="current-password" placeholder="Enter password" />
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:0.85rem;color:var(--text-muted);cursor:pointer;">
+          <input id="login-remember" type="checkbox" checked /> Keep me signed in on this device
+        </label>
+        <div id="login-error" style="display:none;color:var(--rose);font-size:0.85rem;font-weight:600;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to Dashboard</button>
+      </form>
+
+      <div class="login-hint">
+        <strong>Default Demo Credentials:</strong> Username <code>admin</code> &middot; Password <code>admin123</code>
+        <button type="button" id="fill-demo-btn" class="btn btn-outline btn-sm" style="margin-top:8px;width:100%;">Fill Demo Credentials</button>
+      </div>
+
+      <div style="margin-top:16px;text-align:center;">
+        <a href="index.html" style="font-size:0.86rem;color:var(--navy);font-weight:600;">&larr; Back to Public PG Website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Admin Dashboard -->
+  <div class="admin-shell" id="dashboard-view" style="display:none;">
+    <aside class="admin-sidebar">
+      <div class="brand">
+        <div class="brand-mark" style="background:var(--accent);">BC</div>
+        <div class="brand-text">
+          <strong style="color:#fff;">Bagalur Cross PG</strong>
+          <span style="color:#9cb3ca;">Admin Management</span>
+        </div>
+      </div>
+
+      <nav class="admin-nav" id="admin-nav" aria-label="Admin sections">
+        <button class="admin-nav-btn active" data-tab="overview">
+          <span>&#128202; Overview</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="rooms">
+          <span>&#128719; Rooms &amp; Beds</span>
+          <span class="nav-count" id="count-rooms">0</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="residents">
+          <span>&#128101; Residents &amp; Rent</span>
+          <span class="nav-count" id="count-residents">0</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="inquiries">
+          <span>&#128233; Visit Inquiries</span>
+          <span class="nav-count" id="count-inquiries">0</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="gallery">
+          <span>&#128247; Photo Gallery</span>
+          <span class="nav-count" id="count-gallery">0</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="menu-notices">
+          <span>&#127858; Menu &amp; Notices</span>
+        </button>
+        <button class="admin-nav-btn" data-tab="settings">
+          <span>&#9881; PG Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="index.html" class="btn btn-outline btn-sm" style="width:100%;">View Public Site &#8599;</a>
+        <button type="button" id="logout-btn" class="btn btn-sm" style="width:100%;background:rgba(255,255,255,0.12);color:#fff;">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1 id="topbar-title">Dashboard Overview</h1>
+          <p id="topbar-subtitle">19, 3rd Main Rd, Udayanagar, BSF Campus, Laf Post, Bengaluru 560064</p>
+        </div>
+        <div class="toolbar-row">
+          <a href="index.html" class="btn btn-outline btn-sm">Open Public Website</a>
+          <button type="button" class="btn btn-primary btn-sm" id="quick-add-room-btn">+ Add Room</button>
+        </div>
+      </div>
+
+      <!-- TAB: OVERVIEW -->
+      <section class="tab-pane active" id="tab-overview">
+        <div class="kpi-grid" id="kpi-grid"></div>
+
+        <div class="overview-split">
+          <div class="admin-panel">
+            <div class="panel-head">
+              <h3>Occupancy by Room Type</h3>
+            </div>
+            <div id="occupancy-chart"></div>
+          </div>
+
+          <div class="admin-panel">
+            <div class="panel-head">
+              <h3>Recent Booking / Visit Inquiries</h3>
+              <button type="button" class="btn btn-outline btn-sm" data-jump="inquiries">View All</button>
+            </div>
+            <div id="overview-inquiries"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: ROOMS -->
+      <section class="tab-pane" id="tab-rooms">
+        <div class="admin-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Rooms &amp; Bed Availability</h2>
+              <p style="margin:2px 0 0;font-size:0.85rem;color:var(--text-muted);">Changes update the public website's live vacancy count immediately.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="open-room-modal-btn">+ Add New Room</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Photo</th>
+                  <th>Room / Floor</th>
+                  <th>Sharing</th>
+                  <th>Monthly Rent</th>
+                  <th>Deposit</th>
+                  <th>Occupancy</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="rooms-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: RESIDENTS -->
+      <section class="tab-pane" id="tab-residents">
+        <div class="admin-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Residents &amp; Monthly Rent Tracker</h2>
+              <p style="margin:2px 0 0;font-size:0.85rem;color:var(--text-muted);">Track tenant check-ins, room allocations, and monthly rent status.</p>
+            </div>
+            <div class="toolbar-row">
+              <input type="search" id="resident-search" class="form-control" style="width:210px;padding:8px 12px;" placeholder="Search name or room..." />
+              <select id="resident-status-filter" class="form-control" style="width:140px;padding:8px 12px;">
+                <option value="all">All Status</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Overdue">Overdue</option>
+              </select>
+              <button type="button" class="btn btn-primary btn-sm" id="open-resident-modal-btn">+ Add Resident</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Resident</th>
+                  <th>Room</th>
+                  <th>Rent / Mo</th>
+                  <th>Join Date</th>
+                  <th>Rent Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="residents-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: INQUIRIES -->
+      <section class="tab-pane" id="tab-inquiries">
+        <div class="admin-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Booking &amp; Visit Inquiries</h2>
+              <p style="margin:2px 0 0;font-size:0.85rem;color:var(--text-muted);">Requests submitted from the public website form appear here automatically.</p>
+            </div>
+            <select id="inquiry-status-filter" class="form-control" style="width:170px;padding:8px 12px;">
+              <option value="all">All Inquiries</option>
+              <option value="New">New</option>
+              <option value="Contacted">Contacted</option>
+              <option value="Visit Scheduled">Visit Scheduled</option>
+              <option value="Converted">Converted</option>
+              <option value="Closed">Closed</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Applicant</th>
+                  <th>Preference &amp; Move-in</th>
+                  <th>Message</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inquiries-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: GALLERY -->
+      <section class="tab-pane" id="tab-gallery">
+        <div class="admin-panel">
+          <div class="panel-head">
+            <div>
+              <h2>PG Images &amp; Photo Gallery</h2>
+              <p style="margin:2px 0 0;font-size:0.85rem;color:var(--text-muted);">Upload real photos of your Bagalur Cross PG from your phone/PC or add an image URL.</p>
+            </div>
+          </div>
+
+          <form id="gallery-add-form" class="form-grid" style="background:var(--bg);padding:16px;border-radius:12px;border:1px solid var(--border);margin-bottom:20px;">
+            <div class="form-group">
+              <label for="gal-title">Photo Title *</label>
+              <input id="gal-title" type="text" class="form-control" required placeholder="e.g., 2nd Floor Balcony View" />
+            </div>
+            <div class="form-group">
+              <label for="gal-category">Category</label>
+              <select id="gal-category" class="form-control">
+                <option value="Exterior">Exterior</option>
+                <option value="Rooms">Rooms</option>
+                <option value="Dining">Dining</option>
+                <option value="Amenities">Amenities</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="gal-file">Upload Image File (JPG/PNG/WebP)</label>
+              <input id="gal-file" type="file" accept="image/*" class="form-control" />
+            </div>
+            <div class="form-group">
+              <label for="gal-url">Or Image URL / Local Path</label>
+              <input id="gal-url" type="text" class="form-control" placeholder="https://... or assets/images/room-single.svg" />
+            </div>
+            <div class="form-group full">
+              <label for="gal-caption">Short Caption</label>
+              <input id="gal-caption" type="text" class="form-control" placeholder="Brief description shown under the photo" />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary" style="width:fit-content;">+ Add Image to Public Gallery</button>
+            </div>
+          </form>
+
+          <div class="admin-gallery-grid" id="admin-gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- TAB: MENU & NOTICES -->
+      <section class="tab-pane" id="tab-menu-notices">
+        <div class="admin-panel">
+          <div class="panel-head">
+            <h3>Public Notice Board</h3>
+          </div>
+          <form id="notice-form" class="form-grid" style="margin-bottom:18px;">
+            <div class="form-group">
+              <label for="notice-title">Notice Title *</label>
+              <input id="notice-title" type="text" class="form-control" required placeholder="e.g., 2 Beds Available in 2-Sharing" />
+            </div>
+            <div class="form-group">
+              <label for="notice-msg">Message *</label>
+              <input id="notice-msg" type="text" class="form-control" required placeholder="e.g., Immediate move-in with 3-time food included" />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary btn-sm" style="width:fit-content;">+ Publish Notice</button>
+            </div>
+          </form>
+          <div id="admin-notices-list"></div>
+        </div>
+
+        <div class="admin-panel">
+          <div class="panel-head">
+            <h3>Weekly Food Menu Editor</h3>
+            <button type="button" class="btn btn-primary btn-sm" id="save-menu-btn">Save Food Menu</button>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Day</th>
+                  <th>Breakfast</th>
+                  <th>Lunch</th>
+                  <th>Dinner</th>
+                </tr>
+              </thead>
+              <tbody id="admin-menu-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SETTINGS -->
+      <section class="tab-pane" id="tab-settings">
+        <div class="admin-panel">
+          <div class="panel-head">
+            <h3>PG Information &amp; Admin Credentials</h3>
+          </div>
+          <form id="settings-form" class="form-grid">
+            <div class="form-group">
+              <label for="set-pgname">PG Website Name</label>
+              <input id="set-pgname" type="text" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="set-warden">Warden / Owner Name</label>
+              <input id="set-warden" type="text" class="form-control" required />
+            </div>
+            <div class="form-group full">
+              <label for="set-tagline">Hero Tagline</label>
+              <input id="set-tagline" type="text" class="form-control" required />
+            </div>
+            <div class="form-group full">
+              <label for="set-address">Full PG Address</label>
+              <input id="set-address" type="text" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="set-phone">Contact Phone</label>
+              <input id="set-phone" type="text" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="set-whatsapp">WhatsApp Number (digits with 91)</label>
+              <input id="set-whatsapp" type="text" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="set-email">Contact Email</label>
+              <input id="set-email" type="email" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="set-hours">Visiting Hours</label>
+              <input id="set-hours" type="text" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="set-admin-user">Admin Username</label>
+              <input id="set-admin-user" type="text" class="form-control" required />
+            </div>
+            <div class="form-group">
+              <label for="set-admin-pass">Admin Password / PIN</label>
+              <input id="set-admin-pass" type="text" class="form-control" required />
+            </div>
+            <div class="form-group full">
+              <button type="submit" class="btn btn-primary" style="width:fit-content;">Save All Settings</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-panel">
+          <div class="panel-head">
+            <h3>Data Backup &amp; Reset</h3>
+          </div>
+          <div class="toolbar-row">
+            <button type="button" class="btn btn-navy btn-sm" id="export-json-btn">Download JSON Backup</button>
+            <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+              Restore JSON Backup
+              <input type="file" id="import-json-input" accept=".json,application/json" style="display:none;" />
+            </label>
+            <button type="button" class="btn danger-btn btn-sm" id="reset-demo-btn">Reset to Default Demo Data</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Room Modal -->
+  <div class="modal-backdrop" id="room-modal">
+    <div class="card-panel" style="width:min(560px,100%);position:relative;max-height:92vh;overflow-y:auto;">
+      <button class="modal-close" id="close-room-modal" aria-label="Close">&times;</button>
+      <h3 id="room-modal-title" style="margin:0 0 14px;color:var(--navy);">Add / Edit Room</h3>
+      <form id="room-form" class="form-grid">
+        <input type="hidden" id="rm-id" />
+        <div class="form-group">
+          <label for="rm-number">Room Number(s) *</label>
+          <input id="rm-number" type="text" class="form-control" required placeholder="e.g., 207" />
+        </div>
+        <div class="form-group">
+          <label for="rm-floor">Floor *</label>
+          <input id="rm-floor" type="text" class="form-control" required placeholder="e.g., 2nd Floor" />
+        </div>
+        <div class="form-group">
+          <label for="rm-sharing">Sharing Type *</label>
+          <select id="rm-sharing" class="form-control">
+            <option value="Single Sharing" data-code="1">Single Sharing</option>
+            <option value="2 Sharing" data-code="2">2 Sharing</option>
+            <option value="3 Sharing" data-code="3">3 Sharing</option>
+            <option value="4 Sharing" data-code="4">4 Sharing</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="rm-rent">Monthly Rent (&#8377;) *</label>
+          <input id="rm-rent" type="number" min="1000" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="rm-deposit">Security Deposit (&#8377;) *</label>
+          <input id="rm-deposit" type="number" min="0" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="rm-total">Total Beds *</label>
+          <input id="rm-total" type="number" min="1" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="rm-occupied">Occupied Beds *</label>
+          <input id="rm-occupied" type="number" min="0" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="rm-image">Room Photo Path / URL</label>
+          <select id="rm-image" class="form-control">
+            <option value="assets/images/room-single.svg">Single Room Preview</option>
+            <option value="assets/images/room-double.svg">2-Sharing Room Preview</option>
+            <option value="assets/images/room-triple.svg">3-Sharing Room Preview</option>
+            <option value="assets/images/hero-building.jpg">Building Exterior Photo</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="rm-features">Features (comma separated)</label>
+          <input id="rm-features" type="text" class="form-control" placeholder="Attached Bath, Study Table, Wi-Fi, Wardrobe" />
+        </div>
+        <div class="form-group full">
+          <label for="rm-desc">Description</label>
+          <textarea id="rm-desc" rows="2" class="form-control"></textarea>
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary" style="width:100%;">Save Room</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Resident Modal -->
+  <div class="modal-backdrop" id="resident-modal">
+    <div class="card-panel" style="width:min(540px,100%);position:relative;max-height:92vh;overflow-y:auto;">
+      <button class="modal-close" id="close-resident-modal" aria-label="Close">&times;</button>
+      <h3 id="resident-modal-title" style="margin:0 0 14px;color:var(--navy);">Add / Edit Resident</h3>
+      <form id="resident-form" class="form-grid">
+        <input type="hidden" id="res-id" />
+        <div class="form-group">
+          <label for="res-name">Full Name *</label>
+          <input id="res-name" type="text" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="res-phone">Phone Number *</label>
+          <input id="res-phone" type="text" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="res-room">Room Number *</label>
+          <input id="res-room" type="text" class="form-control" required placeholder="e.g., 201" />
+        </div>
+        <div class="form-group">
+          <label for="res-sharing">Sharing Type</label>
+          <select id="res-sharing" class="form-control">
+            <option value="Single Sharing">Single Sharing</option>
+            <option value="2 Sharing">2 Sharing</option>
+            <option value="3 Sharing">3 Sharing</option>
+            <option value="4 Sharing">4 Sharing</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="res-rent">Monthly Rent (&#8377;) *</label>
+          <input id="res-rent" type="number" min="1000" class="form-control" required />
+        </div>
+        <div class="form-group">
+          <label for="res-join">Join Date</label>
+          <input id="res-join" type="date" class="form-control" />
+        </div>
+        <div class="form-group">
+          <label for="res-occupation">Occupation / College</label>
+          <input id="res-occupation" type="text" class="form-control" placeholder="e.g., Student / Software Engineer" />
+        </div>
+        <div class="form-group">
+          <label for="res-status">Rent Status</label>
+          <select id="res-status" class="form-control">
+            <option value="Paid">Paid</option>
+            <option value="Pending">Pending</option>
+            <option value="Overdue">Overdue</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="res-notes">Notes (ID proof, parking, food pref)</label>
+          <input id="res-notes" type="text" class="form-control" />
+        </div>
+        <div class="form-group full">
+          <button type="submit" class="btn btn-primary" style="width:100%;">Save Resident</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

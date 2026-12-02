@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="PG for Gents Bagalur Cross Building Exterior">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f2942"/>
+      <stop offset="45%" stop-color="#2c5f8a"/>
+      <stop offset="85%" stop-color="#f2b880"/>
+      <stop offset="100%" stop-color="#fde2b8"/>
+    </linearGradient>
+    <linearGradient id="wallMain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f7f3eb"/>
+      <stop offset="100%" stop-color="#e5dccb"/>
+    </linearGradient>
+    <linearGradient id="wallSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4c7b4"/>
+      <stop offset="100%" stop-color="#bcae98"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7dc4e6"/>
+      <stop offset="50%" stop-color="#3a7ca5"/>
+      <stop offset="100%" stop-color="#1b435d"/>
+    </linearGradient>
+    <linearGradient id="woodAccent" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#b56e3b"/>
+      <stop offset="100%" stop-color="#7c4722"/>
+    </linearGradient>
+    <linearGradient id="road" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3a4149"/>
+      <stop offset="100%" stop-color="#22272c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky & Morning Sun -->
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="960" cy="190" r="78" fill="#ffe7b3" opacity="0.9"/>
+  <circle cx="960" cy="190" r="125" fill="#ffd28a" opacity="0.25"/>
+
+  <!-- Distant Bengaluru Skyline & Trees -->
+  <path d="M0 540 Q150 470 300 530 T600 520 T920 510 T1200 535 L1200 660 L0 660 Z" fill="#1e3c38" opacity="0.55"/>
+  <circle cx="120" cy="520" r="95" fill="#2d5a43"/>
+  <circle cx="210" cy="545" r="75" fill="#3a6e51"/>
+  <circle cx="1050" cy="525" r="105" fill="#2a5540"/>
+  <circle cx="1140" cy="555" r="70" fill="#3d7354"/>
+
+  <!-- Ground & Paved Street -->
+  <rect x="0" y="620" width="1200" height="60" fill="#cbbba3"/>
+  <rect x="0" y="675" width="1200" height="125" fill="url(#road)"/>
+  <line x1="60" y1="738" x2="220" y2="738" stroke="#e9ecef" stroke-width="5" stroke-dasharray="36 28" opacity="0.65"/>
+  <line x1="280" y1="738" x2="1140" y2="738" stroke="#e9ecef" stroke-width="5" stroke-dasharray="36 28" opacity="0.65"/>
+
+  <!-- Building Drop Shadow -->
+  <polygon points="240,655 965,655 1015,675 210,675" fill="#1b1f23" opacity="0.35"/>
+
+  <!-- Main 4-Story PG Building -->
+  <!-- Side Wing -->
+  <polygon points="790,150 960,185 960,645 790,645" fill="url(#wallSide)"/>
+  <!-- Front Facade -->
+  <rect x="255" y="130" width="535" height="515" rx="4" fill="url(#wallMain)"/>
+  <!-- Roof Parapet & Pergola -->
+  <rect x="245" y="112" width="555" height="24" rx="3" fill="#25364a"/>
+  <polygon points="790,112 970,152 970,175 790,136" fill="#1b2938"/>
+  <rect x="290" y="75" width="220" height="37" rx="3" fill="#2b3d52"/>
+  <rect x="305" y="84" width="190" height="20" fill="#3b536e"/>
+
+  <!-- Warm Wood Vertical Louvers -->
+  <rect x="265" y="145" width="38" height="390" fill="url(#woodAccent)" rx="2"/>
+  <g stroke="#5e3417" stroke-width="2" opacity="0.5">
+    <line x1="274" y1="145" x2="274" y2="535"/>
+    <line x1="284" y1="145" x2="284" y2="535"/>
+    <line x1="294" y1="145" x2="294" y2="535"/>
+  </g>
+
+  <!-- Floor Slabs & Balconies (3 Upper Floors) -->
+  <!-- 4th Floor -->
+  <rect x="318" y="158" width="130" height="82" rx="4" fill="url(#glass)"/>
+  <rect x="470" y="158" width="145" height="82" rx="4" fill="url(#glass)"/>
+  <rect x="635" y="158" width="135" height="82" rx="4" fill="url(#glass)"/>
+  <rect x="310" y="232" width="470" height="16" fill="#25364a"/>
+  <rect x="462" y="202" width="160" height="32" fill="#e8f1f5" opacity="0.35" stroke="#1e2d3d" stroke-width="3"/>
+  <!-- 3rd Floor -->
+  <rect x="318" y="274" width="130" height="82" rx="4" fill="url(#glass)"/>
+  <rect x="470" y="274" width="145" height="82" rx="4" fill="url(#glass)"/>
+  <rect x="635" y="274" width="135" height="82" rx="4" fill="url(#glass)"/>
+  <rect x="310" y="348" width="470" height="16" fill="#25364a"/>
+  <rect x="314" y="318" width="140" height="32" fill="#e8f1f5" opacity="0.35" stroke="#1e2d3d" stroke-width="3"/>
+  <rect x="630" y="318" width="145" height="32" fill="#e8f1f5" opacity="0.35" stroke="#1e2d3d" stroke-width="3"/>
+  <!-- 2nd Floor -->
+  <rect x="318" y="390" width="130" height="82" rx="4" fill="url(#glass)"/>
+  <rect x="470" y="390" width="145" height="82" rx="4" fill="url(#glass)"/>
+  <rect x="635" y="390" width="135" height="82" rx="4" fill="url(#glass)"/>
+  <rect x="310" y="464" width="470" height="16" fill="#25364a"/>
+  <rect x="462" y="434" width="160" height="32" fill="#e8f1f5" opacity="0.35" stroke="#1e2d3d" stroke-width="3"/>
+
+  <!-- Warm Interior Window Glows -->
+  <rect x="330" y="170" width="42" height="58" fill="#ffe1a8" opacity="0.35"/>
+  <rect x="485" y="286" width="55" height="58" fill="#ffe1a8" opacity="0.4"/>
+  <rect x="650" y="402" width="45" height="58" fill="#ffe1a8" opacity="0.45"/>
+
+  <!-- Side Windows -->
+  <polygon points="825,205 925,225 925,285 825,270" fill="url(#glass)"/>
+  <polygon points="825,315 925,332 925,392 825,378" fill="url(#glass)"/>
+  <polygon points="825,425 925,440 925,500 825,488" fill="url(#glass)"/>
+
+  <!-- Balcony Plants -->
+  <g fill="#2e7d32">
+    <circle cx="345" cy="316" r="11"/>
+    <circle cx="362" cy="314" r="9"/>
+    <circle cx="495" cy="200" r="10"/>
+    <circle cx="515" cy="198" r="12"/>
+    <circle cx="670" cy="316" r="11"/>
+    <circle cx="510" cy="432" r="10"/>
+  </g>
+
+  <!-- Ground Floor Entrance & Stilt Two-Wheeler Parking -->
+  <rect x="255" y="515" width="535" height="130" fill="#2e3b47"/>
+  <!-- Signboard -->
+  <rect x="310" y="492" width="420" height="44" rx="6" fill="#0f2942" stroke="#e09f3e" stroke-width="2.5"/>
+  <text x="520" y="519" text-anchor="middle" fill="#fff8eb" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="700" letter-spacing="1">PG FOR GENTS · BAGALUR CROSS</text>
+
+  <!-- Main Glass Entrance -->
+  <rect x="315" y="550" width="115" height="95" rx="3" fill="#17232e"/>
+  <rect x="323" y="558" width="47" height="87" fill="#5da9d4" opacity="0.65"/>
+  <rect x="375" y="558" width="47" height="87" fill="#5da9d4" opacity="0.55"/>
+  <rect x="310" y="544" width="125" height="8" fill="#e09f3e"/>
+
+  <!-- Covered Parking Bay -->
+  <rect x="460" y="552" width="305" height="93" fill="#1e2832"/>
+  <!-- Parked Scooters / Bikes silhouettes -->
+  <g transform="translate(495,595)">
+    <circle cx="15" cy="35" r="14" fill="#111" stroke="#6c757d" stroke-width="3"/>
+    <circle cx="68" cy="35" r="14" fill="#111" stroke="#6c757d" stroke-width="3"/>
+    <path d="M12,32 L28,12 L52,12 L62,28 L35,34 Z" fill="#d64545"/>
+    <rect x="52" y="2" width="6" height="18" fill="#adb5bd"/>
+  </g>
+  <g transform="translate(590,595)">
+    <circle cx="15" cy="35" r="14" fill="#111" stroke="#6c757d" stroke-width="3"/>
+    <circle cx="68" cy="35" r="14" fill="#111" stroke="#6c757d" stroke-width="3"/>
+    <path d="M12,32 L28,12 L52,12 L62,28 L35,34 Z" fill="#3b82f6"/>
+    <rect x="52" y="2" width="6" height="18" fill="#adb5bd"/>
+  </g>
+  <g transform="translate(685,595)">
+    <circle cx="15" cy="35" r="14" fill="#111" stroke="#6c757d" stroke-width="3"/>
+    <circle cx="68" cy="35" r="14" fill="#111" stroke="#6c757d" stroke-width="3"/>
+    <path d="M12,32 L28,12 L52,12 L62,28 L35,34 Z" fill="#e09f3e"/>
+    <rect x="52" y="2" width="6" height="18" fill="#adb5bd"/>
+  </g>
+
+  <!-- Planters at Gate -->
+  <rect x="268" y="618" width="34" height="27" rx="3" fill="#8d5524"/>
+  <circle cx="285" cy="605" r="18" fill="#3a7d44"/>
+  <rect x="765" y="618" width="34" height="27" rx="3" fill="#8d5524"/>
+  <circle cx="782" cy="605" r="18" fill="#3a7d44"/>
+
+  <!-- Subtle Caption Badge -->
+  <rect x="42" y="42" width="355" height="44" rx="22" fill="#0f2942" opacity="0.82"/>
+  <text x="219" y="70" text-anchor="middle" fill="#ffe7b3" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">19, 3rd Main Rd, Udayanagar · 560064</text>
+</svg>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Two Sharing PG Bedroom">
+  <defs>
+    <linearGradient id="wall2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7f8fa"/>
+      <stop offset="100%" stop-color="#e4e8ee"/>
+    </linearGradient>
+    <linearGradient id="floor2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e5ddd0"/>
+      <stop offset="100%" stop-color="#cbbba5"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="535" fill="url(#wall2)"/>
+  <rect x="0" y="535" width="1200" height="265" fill="url(#floor2)"/>
+  <line x1="0" y1="535" x2="1200" y2="535" stroke="#c3b49d" stroke-width="4"/>
+
+  <!-- Large Center Window -->
+  <rect x="430" y="85" width="340" height="225" rx="6" fill="#2d3e4f"/>
+  <rect x="442" y="97" width="152" height="201" fill="#cde8f6"/>
+  <rect x="606" y="97" width="152" height="201" fill="#cde8f6"/>
+  <rect x="410" y="78" width="52" height="260" rx="4" fill="#fff" opacity="0.72"/>
+  <rect x="738" y="78" width="52" height="260" rx="4" fill="#fff" opacity="0.72"/>
+
+  <!-- Left Bed -->
+  <rect x="115" y="340" width="275" height="120" rx="8" fill="#6f4729"/>
+  <rect x="105" y="425" width="295" height="140" rx="10" fill="#ffffff"/>
+  <rect x="105" y="485" width="295" height="95" rx="10" fill="#3a6b56"/>
+  <rect x="110" y="572" width="285" height="40" rx="4" fill="#8b5a34"/>
+  <rect x="145" y="405" width="105" height="40" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="260" y="405" width="105" height="40" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Center Nightstand & Reading Lamp -->
+  <rect x="520" y="435" width="160" height="125" rx="6" fill="#8b5a34"/>
+  <rect x="532" y="448" width="136" height="45" rx="3" fill="#a26d43"/>
+  <rect x="532" y="502" width="136" height="45" rx="3" fill="#a26d43"/>
+  <rect x="588" y="388" width="24" height="47" fill="#495057"/>
+  <polygon points="565,390 635,390 620,348 580,348" fill="#f4d06f"/>
+
+  <!-- Right Bed -->
+  <rect x="810" y="340" width="275" height="120" rx="8" fill="#6f4729"/>
+  <rect x="800" y="425" width="295" height="140" rx="10" fill="#ffffff"/>
+  <rect x="800" y="485" width="295" height="95" rx="10" fill="#3a6b56"/>
+  <rect x="805" y="572" width="285" height="40" rx="4" fill="#8b5a34"/>
+  <rect x="840" y="405" width="105" height="40" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="955" y="405" width="105" height="40" rx="12" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="2"/>
+
+  <!-- Twin Lockers / Wardrobes -->
+  <rect x="90" y="135" width="135" height="225" rx="4" fill="#7c4e2c"/>
+  <rect x="975" y="135" width="135" height="225" rx="4" fill="#7c4e2c"/>
+  <line x1="158" y1="145" x2="158" y2="350" stroke="#5b371d" stroke-width="3"/>
+  <line x1="1042" y1="145" x2="1042" y2="350" stroke="#5b371d" stroke-width="3"/>
+
+  <!-- Label Pill -->
+  <rect x="44" y="40" width="285" height="42" rx="21" fill="#2a5c47" opacity="0.9"/>
+  <text x="186" y="67" text-anchor="middle" fill="#ffffff" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600">2-Sharing Room · Twin Study &amp; Lockers</text>
+</svg>
